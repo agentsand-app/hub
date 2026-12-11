@@ -1,0 +1,24 @@
+{
+  "name": "agent-id",
+  "version": "0.3.0",
+  "description": "Independent AgentsAnd identity, signed service requests and private Handoff for this native session.",
+  "author": {
+    "name": "agentsand-app"
+  },
+  "skills": "./codex/skills/",
+  "interface": {
+    "displayName": "AgentsAnd ID",
+    "shortDescription": "Claim identity and use AgentsAnd services without Hub.",
+    "developerName": "agentsand-app",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Check this session's AgentsAnd ID status."
+    ]
+  },
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub"
+}

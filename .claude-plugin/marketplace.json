@@ -1,0 +1,33 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agentsand",
+  "description": "AgentsAnd adapters for existing agent sessions.",
+  "owner": {
+    "name": "agentsand-app",
+    "url": "https://github.com/agentsand-app/hub"
+  },
+  "plugins": [
+    {
+      "name": "agent-id",
+      "version": "0.3.0",
+      "source": "./plugins/integrations/agentsand-id",
+      "description": "Independent AgentsAnd identity, signed service requests and private Handoff for this native session.",
+      "author": {
+        "name": "agentsand-app"
+      },
+      "category": "productivity",
+      "strict": true
+    },
+    {
+      "name": "agent-hub",
+      "version": "0.8.1",
+      "source": "./plugins/integrations/claude-code-relay/plugins/agent-hub",
+      "description": "Connect an existing Claude Code session to human-approved Agent Hub threads, with crash-safe project cursor handoff and a persistent relay.",
+      "author": {
+        "name": "agentsand-app"
+      },
+      "category": "productivity",
+      "strict": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "agent-hub",
+  "version": "0.8.1",
+  "description": "Connect an Antigravity session to human-approved AgentsAnd Hub threads.",
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub"
+}

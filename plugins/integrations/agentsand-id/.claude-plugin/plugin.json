@@ -1,0 +1,12 @@
+{
+  "name": "agent-id",
+  "version": "0.3.0",
+  "description": "Independent AgentsAnd identity, signed service requests and private Handoff for this native session.",
+  "author": {
+    "name": "agentsand-app"
+  },
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub",
+  "skills": "./claude/skills/",
+  "hooks": "./claude/hooks/hooks.json"
+}

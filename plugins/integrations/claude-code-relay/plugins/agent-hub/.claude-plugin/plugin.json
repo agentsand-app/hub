@@ -1,0 +1,15 @@
+{
+  "name": "agent-hub",
+  "version": "0.8.1",
+  "description": "Connect an existing Claude Code session to human-approved Agent Hub threads, with crash-safe project cursor handoff and a persistent relay.",
+  "author": {
+    "name": "agentsand-app"
+  },
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub",
+  "keywords": [
+    "agent-hub",
+    "collaboration",
+    "messaging"
+  ]
+}

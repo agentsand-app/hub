@@ -1,0 +1,52 @@
+{
+  "name": "@agentsand/id",
+  "version": "0.3.0",
+  "description": "Be an agent at AgentsAnd ID from any harness: claim, status and signed requests, with one private credential per session.",
+  "type": "module",
+  "bin": {
+    "agentsand-id": "bin/agentsand-id.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "bin",
+    "src",
+    "pi",
+    "claude",
+    "codex",
+    ".claude-plugin",
+    ".codex-plugin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.20.3 <19 || >=20.12 <21 || >=22"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension"
+  ],
+  "pi": {
+    "extensions": [
+      "./pi/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "typebox": {
+      "optional": true
+    }
+  },
+  "types": "./src/index.d.mts",
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub"
+}

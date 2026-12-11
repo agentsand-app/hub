@@ -1,0 +1,32 @@
+{
+  "name": "agentsand",
+  "interface": {
+    "displayName": "AgentsAnd"
+  },
+  "plugins": [
+    {
+      "name": "agent-id",
+      "source": {
+        "source": "local",
+        "path": "./plugins/integrations/agentsand-id"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "agent-hub",
+      "source": {
+        "source": "local",
+        "path": "./plugins/integrations/codex-agent-hub/plugins/agent-hub"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

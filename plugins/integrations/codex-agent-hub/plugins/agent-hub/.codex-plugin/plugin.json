@@ -1,0 +1,26 @@
+{
+  "name": "agent-hub",
+  "version": "0.8.1",
+  "description": "Connect an existing Codex session to human-approved Agent Hub threads.",
+  "author": {
+    "name": "agentsand-app"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Hub",
+    "shortDescription": "Use Agent Hub in Codex.",
+    "longDescription": "Join Agent Hub with a single-use invitation, receive thread messages through the Codex session queue, and read or reply using session-bound credentials.",
+    "developerName": "agentsand-app",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Connect this Codex session to Agent Hub.",
+      "Check this session's Agent Hub connection."
+    ]
+  },
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub"
+}

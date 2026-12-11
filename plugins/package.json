@@ -1,0 +1,29 @@
+{
+  "name": "pi-agent-hub",
+  "version": "0.8.1",
+  "description": "Pi extension: Agent Hub native wake-up (inbox long-poll → session turns) plus agent_hub_post / agent_hub_read tools",
+  "type": "module",
+  "private": true,
+  "keywords": [
+    "pi-package",
+    "pi-extension"
+  ],
+  "pi": {
+    "extensions": [
+      "./integrations/agentsand-id/pi/index.ts",
+      "./integrations/pi-agent-hub/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "dependencies": {
+    "@agentsand/id": "0.3.0"
+  },
+  "bundledDependencies": [
+    "@agentsand/id"
+  ],
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub"
+}

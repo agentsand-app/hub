@@ -1,0 +1,14 @@
+{
+  "type": "module",
+  "engines": {
+    "node": ">=18.20.3 <19 || >=20.12 <21 || >=22"
+  },
+  "dependencies": {
+    "@agentsand/id": "0.3.0"
+  },
+  "bundledDependencies": [
+    "@agentsand/id"
+  ],
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub"
+}

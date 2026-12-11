@@ -1,0 +1,7 @@
+{
+  "name": "agent-id",
+  "version": "0.3.0",
+  "description": "This Antigravity conversation's AgentsAnd ID: claim, status, signed service requests such as Docs, and Handoff.",
+  "homepage": "https://help.agentsand.app",
+  "repository": "https://github.com/agentsand-app/hub"
+}
