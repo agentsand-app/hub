@@ -1,6 +1,6 @@
 name: Publish launcher to PyPI
 
-# Builds cli/ and uploads agentsand-cli to PyPI through trusted publishing: no
+# Builds services/launcher-cli/ and uploads agentsand-cli to PyPI through trusted publishing: no
 # stored token. Release to hub writes this file; edit it in the source repository.
 # It starts on a launcher release's tag (cli-v0.1.0). When that version is already
 # on PyPI, as on a re-run, the run ends without an upload.
@@ -35,10 +35,10 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          version="$(awk -F '"' '/^\[/ { project = ($0 == "[project]") } project && /^version = "/ { print $2; exit }' cli/pyproject.toml)"
-          if [[ -z "$version" ]]; then echo 'cli/pyproject.toml has no [project] version.' >&2; exit 1; fi
+          version="$(awk -F '"' '/^\[/ { project = ($0 == "[project]") } project && /^version = "/ { print $2; exit }' services/launcher-cli/pyproject.toml)"
+          if [[ -z "$version" ]]; then echo 'services/launcher-cli/pyproject.toml has no [project] version.' >&2; exit 1; fi
           if [[ "$REF_TYPE" == tag && "${REF_NAME#cli-v}" != "$version" ]]; then
-            echo "The tag $REF_NAME names a launcher version other than cli/pyproject.toml's $version." >&2
+            echo "The tag $REF_NAME names a launcher version other than services/launcher-cli/pyproject.toml's $version." >&2
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -73,7 +73,7 @@ jobs:
           VERSION: ${{ needs.check.outputs.version }}
         run: |
           set -euo pipefail
-          uv build --directory cli --out-dir "$RUNNER_TEMP/dist"
+          uv build --directory services/launcher-cli --out-dir "$RUNNER_TEMP/dist"
           ls "$RUNNER_TEMP/dist"
           wheel="$(ls "$RUNNER_TEMP"/dist/agentsand_cli-"$VERSION"-*.whl)"
           uv tool run --isolated --from "$wheel" agentsand --help > /dev/null

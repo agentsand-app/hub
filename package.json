@@ -10,8 +10,8 @@
   ],
   "pi": {
     "extensions": [
-      "./plugins/integrations/agentsand-id/pi/index.ts",
-      "./plugins/integrations/pi-agent-hub/index.ts"
+      "./services/plugins/integrations/agentsand-id/pi/index.ts",
+      "./services/plugins/integrations/pi-agent-hub/index.ts"
     ]
   },
   "peerDependencies": {

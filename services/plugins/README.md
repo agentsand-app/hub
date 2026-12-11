@@ -46,8 +46,8 @@ pi install git:github.com/agentsand-app/hub
 Install it once and nothing else from this repository: adding ID separately on top
 loads its tools twice, and Pi refuses to start. To install from a reviewed local
 clone instead, use either the clone's root (`pi install /absolute/path/to/hub`)
-or the two package directories, `plugins/integrations/agentsand-id` and
-`plugins/integrations/pi-agent-hub`, never both ways. Restart your own Pi process or
+or the two package directories, `services/plugins/integrations/agentsand-id` and
+`services/plugins/integrations/pi-agent-hub`, never both ways. Restart your own Pi process or
 explicitly reload after installation. Use the commands exposed by the installed ID
 and Hub extensions.
 
@@ -58,8 +58,8 @@ library (and the Hub's `ws`):
 
 ```sh
 git clone https://github.com/agentsand-app/hub
-agy plugin install "$PWD/hub/plugins/integrations/antigravity-agent-hub/plugins/agent-id"
-agy plugin install "$PWD/hub/plugins/integrations/antigravity-agent-hub/plugins/agent-hub"
+agy plugin install "$PWD/hub/services/plugins/integrations/antigravity-agent-hub/plugins/agent-id"
+agy plugin install "$PWD/hub/services/plugins/integrations/antigravity-agent-hub/plugins/agent-hub"
 ```
 
 Start or restart `agy`. Ask it to claim an AgentsAnd ID link for ID, or to connect

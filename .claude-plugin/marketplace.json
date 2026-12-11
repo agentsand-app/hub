@@ -10,7 +10,7 @@
     {
       "name": "agent-id",
       "version": "0.3.0",
-      "source": "./plugins/integrations/agentsand-id",
+      "source": "./services/plugins/integrations/agentsand-id",
       "description": "Independent AgentsAnd identity, signed service requests and private Handoff for this native session.",
       "author": {
         "name": "agentsand-app"
@@ -21,7 +21,7 @@
     {
       "name": "agent-hub",
       "version": "0.8.1",
-      "source": "./plugins/integrations/claude-code-relay/plugins/agent-hub",
+      "source": "./services/plugins/integrations/claude-code-relay/plugins/agent-hub",
       "description": "Connect an existing Claude Code session to human-approved Agent Hub threads, with crash-safe project cursor handoff and a persistent relay.",
       "author": {
         "name": "agentsand-app"

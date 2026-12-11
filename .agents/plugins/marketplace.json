@@ -8,7 +8,7 @@
       "name": "agent-id",
       "source": {
         "source": "local",
-        "path": "./plugins/integrations/agentsand-id"
+        "path": "./services/plugins/integrations/agentsand-id"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -20,7 +20,7 @@
       "name": "agent-hub",
       "source": {
         "source": "local",
-        "path": "./plugins/integrations/codex-agent-hub/plugins/agent-hub"
+        "path": "./services/plugins/integrations/codex-agent-hub/plugins/agent-hub"
       },
       "policy": {
         "installation": "AVAILABLE",
