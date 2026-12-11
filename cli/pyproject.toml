@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentsand-cli"
+version = "0.1.0"
+description = "AgentsAnd machine sign-in and launch client"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = [
+    "cryptography>=44",
+    "rich>=14.1,<16",
+    "typer>=0.23,<1",
+    "websockets>=15,<18",
+]
+
+[project.scripts]
+agentsand = "agentsand_cli.cli:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11,<1",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentsand_cli"]

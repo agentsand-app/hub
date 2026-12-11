@@ -1,0 +1,104 @@
+name: Publish launcher to PyPI
+
+# Builds cli/ and uploads agentsand-cli to PyPI through trusted publishing: no
+# stored token. Release to hub writes this file; edit it in the source repository.
+# It starts on a launcher release's tag (cli-v0.1.0). When that version is already
+# on PyPI, as on a re-run, the run ends without an upload.
+on:
+  push:
+    tags: ["cli-v*"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-pypi
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      upload: ${{ steps.pypi.outputs.upload }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Launcher version
+        id: version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="$(awk -F '"' '/^\[/ { project = ($0 == "[project]") } project && /^version = "/ { print $2; exit }' cli/pyproject.toml)"
+          if [[ -z "$version" ]]; then echo 'cli/pyproject.toml has no [project] version.' >&2; exit 1; fi
+          if [[ "$REF_TYPE" == tag && "${REF_NAME#cli-v}" != "$version" ]]; then
+            echo "The tag $REF_NAME names a launcher version other than cli/pyproject.toml's $version." >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Already on PyPI?
+        id: pypi
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          status="$(curl -sS -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/agentsand-cli/$VERSION/json")"
+          case "$status" in
+            200) echo "agentsand-cli $VERSION is already on PyPI; nothing to upload."; echo "upload=false" >> "$GITHUB_OUTPUT" ;;
+            404) echo "agentsand-cli $VERSION is not on PyPI yet."; echo "upload=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "PyPI answered $status for agentsand-cli $VERSION." >&2; exit 1 ;;
+          esac
+
+  build:
+    needs: check
+    if: needs.check.outputs.upload == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Build and try the wheel
+        shell: bash
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          uv build --directory cli --out-dir "$RUNNER_TEMP/dist"
+          ls "$RUNNER_TEMP/dist"
+          wheel="$(ls "$RUNNER_TEMP"/dist/agentsand_cli-"$VERSION"-*.whl)"
+          uv tool run --isolated --from "$wheel" agentsand --help > /dev/null
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dist
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+
+  # Only this job can ask PyPI for an upload token, and only in the public
+  # repository. The pypi environment holds the upload until it is approved.
+  publish:
+    needs: [check, build]
+    if: github.repository == 'agentsand-app/hub'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/agentsand-cli/${{ needs.check.outputs.version }}/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: dist
+          path: dist
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Upload
+        run: uv publish --trusted-publishing always dist/*
